@@ -7,7 +7,11 @@ in the data set. The percentage in the table header shows how many percent of
 the entries a certain size represents.
 
 Within the table the hit rate is shown. Bold values means it's the best hit
-rate for the given max size. The percentage below the hit rate is the difference
+rate for the given max size. A value of `-` means the cache threw an error
+for the dataset and _Slow_ indicates that the cache could not sustain 10k
+ops per second for the given size and set.
+
+The percentage below the hit rate is the difference
 between the rate and the best rate. The row labeled _Optimal_ contains the
 maximum hit rate achievable calculated via Bélády's algorithm.
 
@@ -174,3 +178,19 @@ implementation for your own use case.
 | arc            |   0.0138<br><sup>-91.40%</sup> |   0.0138<br><sup>-95.78%</sup> |   0.0141<br><sup>-96.64%</sup> |   0.2130<br><sup>-57.83%</sup> |   0.3443<br><sup>-34.50%</sup> |    0.5044<br><sup>-6.13%</sup> |    0.5506<br><sup>-1.43%</sup> |    0.5741<br><sup>-0.95%</sup> |
 | lru-cache      |   0.0091<br><sup>-94.30%</sup> |   0.0095<br><sup>-97.10%</sup> |   0.0115<br><sup>-97.27%</sup> |   0.1121<br><sup>-77.81%</sup> |   0.2125<br><sup>-59.58%</sup> |   0.3656<br><sup>-31.96%</sup> |   0.4504<br><sup>-19.37%</sup> |    0.5741<br><sup>-0.95%</sup> |
 | tiny-lru       |   0.0118<br><sup>-92.64%</sup> |   0.0382<br><sup>-88.30%</sup> |    0.3922<br><sup>-6.72%</sup> |   0.4040<br><sup>-20.01%</sup> |   0.4505<br><sup>-14.29%</sup> |   0.4622<br><sup>-13.99%</sup> |   0.4622<br><sup>-17.26%</sup> |    0.5591<br><sup>-3.53%</sup> |
+
+## oltp
+
+* __Unique entries__: 186880
+* __Trace length__: 914145
+
+| Cache          |         250<br><sup>0.1%</sup> |         500<br><sup>0.3%</sup> |         750<br><sup>0.4%</sup> |        1000<br><sup>0.5%</sup> |        2000<br><sup>1.1%</sup> |        5000<br><sup>2.7%</sup> |       10000<br><sup>5.4%</sup> |       15000<br><sup>8.0%</sup> |
+| :------------- | -----------------------------: | -----------------------------: | -----------------------------: | -----------------------------: | -----------------------------: | -----------------------------: | -----------------------------: | -----------------------------: |
+| _Optimal_      |                         0.3842 |                         0.4641 |                         0.5066 |                         0.5361 |                         0.6040 |                         0.6827 |                         0.7302 |                         0.7514 |
+| transitory     |    0.2072<br><sup>-3.45%</sup> |   0.2693<br><sup>-12.02%</sup> |   0.3143<br><sup>-12.79%</sup> |   0.3371<br><sup>-13.68%</sup> |   0.3927<br><sup>-14.93%</sup> |   0.4926<br><sup>-10.62%</sup> |    0.5808<br><sup>-4.32%</sup> |    0.6158<br><sup>-4.73%</sup> |
+| tiny-lfu-cache |   0.0598<br><sup>-72.12%</sup> |   0.0942<br><sup>-69.22%</sup> |   0.1122<br><sup>-68.87%</sup> |   0.1383<br><sup>-64.58%</sup> |   0.1815<br><sup>-60.68%</sup> |                         _Slow_ |                         _Slow_ |                         _Slow_ |
+| lfu-cache      |   0.0825<br><sup>-61.58%</sup> |   0.1086<br><sup>-64.52%</sup> |   0.1235<br><sup>-65.74%</sup> |   0.1410<br><sup>-63.90%</sup> |   0.1784<br><sup>-61.36%</sup> |                         _Slow_ |                         _Slow_ |                         _Slow_ |
+| guild          |   0.1187<br><sup>-44.67%</sup> |   0.1787<br><sup>-41.64%</sup> |   0.2181<br><sup>-39.48%</sup> |   0.2474<br><sup>-36.66%</sup> |   0.3316<br><sup>-28.17%</sup> |   0.4429<br><sup>-19.65%</sup> |   0.5237<br><sup>-13.72%</sup> |   0.5683<br><sup>-12.08%</sup> |
+| arc            | **0.2146**<br><sup>-0.0%</sup> | **0.3061**<br><sup>-0.0%</sup> | **0.3604**<br><sup>-0.0%</sup> | **0.3906**<br><sup>-0.0%</sup> | **0.4617**<br><sup>-0.0%</sup> | **0.5512**<br><sup>-0.0%</sup> |                         _Slow_ |                         _Slow_ |
+| lru-cache      |   0.1647<br><sup>-23.24%</sup> |   0.2345<br><sup>-23.41%</sup> |   0.2828<br><sup>-21.53%</sup> |   0.3283<br><sup>-15.94%</sup> |    0.4247<br><sup>-8.01%</sup> |    0.5365<br><sup>-2.66%</sup> | **0.6070**<br><sup>-0.0%</sup> | **0.6463**<br><sup>-0.0%</sup> |
+| tiny-lru       |                            _-_ |                            _-_ |                            _-_ |                            _-_ |                            _-_ |                            _-_ |                            _-_ |                            _-_ |
